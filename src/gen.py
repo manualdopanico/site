@@ -4,7 +4,7 @@
 import os, html
 from langmenu import FLAGS, menu
 
-V = "1"
+V = "2"
 SITE = "https://manualdopanico.com"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 LANGS = {"pt": {"path": "", "html": "pt-BR"}, "en": {"path": "en/", "html": "en"}, "es": {"path": "es/", "html": "es"}}
