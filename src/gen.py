@@ -4,7 +4,7 @@
 import os, html
 from langmenu import FLAGS, menu
 
-V = "2"
+V = "3"
 SITE = "https://manualdopanico.com"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 LANGS = {"pt": {"path": "", "html": "pt-BR"}, "en": {"path": "en/", "html": "en"}, "es": {"path": "es/", "html": "es"}}
@@ -37,6 +37,9 @@ T = {
 }
 
 e = html.escape
+
+# Logo do cabeçalho por idioma (mesmo bonequinho, nome traduzido).
+LOGO = {"pt": ("mdp-logo-branco.webp", 454), "en": ("mdp-logo-branco-en.webp", 439), "es": ("mdp-logo-branco-es.webp", 518)}
 YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z" fill="currentColor"/></svg>'
 
 
@@ -69,7 +72,7 @@ def page(c):
 <body>
   {FLAGS}
   <header class="top">
-    <a href="{hrefs[c]}" class="logo"><img src="/assets/mdp-logo-branco.webp" alt="{e(meu["nome"])}" width="454" height="160"></a>
+    <a href="{hrefs[c]}" class="logo"><img src="/assets/{LOGO[c][0]}" alt="{e(meu["nome"])}" width="{LOGO[c][1]}" height="160"></a>
     {menu(c, hrefs, {k: LANGS[k]["html"] for k in LANGS}, t["lang"], cls="lsel")}
   </header>
   <main class="hero">
